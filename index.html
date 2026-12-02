@@ -4,34 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meus gastos — Painel Financeiro</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  // Carrega PDF.js para leitura de extratos e faturas em PDF quando online
-  if (location.protocol.indexOf("http") === 0 && navigator.onLine) {
-    var pdfScript = document.createElement("script");
-    pdfScript.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-    pdfScript.async = true;
-    pdfScript.onload = function () {
-      if (window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      }
-    };
-    document.head.appendChild(pdfScript);
-
-    var xlsxScript = document.createElement("script");
-    xlsxScript.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-    xlsxScript.async = true;
-    document.head.appendChild(xlsxScript);
-  }
-</script>
-<script>
-  // Carrega o login do Google apenas quando há conexão e protocolo http(s)
-  if (location.protocol.indexOf("http") === 0 && navigator.onLine) {
-    var gsi = document.createElement("script");
-    gsi.src = "https://accounts.google.com/gsi/client"; gsi.async = true;
-    document.head.appendChild(gsi);
-  }
-</script>
+<script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
 <script>
   tailwind.config = {
     darkMode: 'class',
@@ -823,6 +796,10 @@ html[data-motion="desativado"] :is(dialog,#modalDia)::backdrop{animation:none!im
   outline-offset:2px;
 }
 html.dark #view-pagamentos :is(input,select,button):focus-visible {outline-color:#fbbf24;}
+#view-pagamentos :is(.mg-pag-expense,.mg-pag-meta,.mg-pag-invoice) {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
 @media (max-width:1023px) {
   #view-pagamentos :is(.mg-pag-controls,.mg-pag-summary,.mg-pag-expense,.mg-pag-invoice,.mg-pag-values) {
     display:grid;
@@ -836,13 +813,51 @@ html.dark #view-pagamentos :is(input,select,button):focus-visible {outline-color
   #view-pagamentos :is(select,button,#pagBusca) {min-height:44px;}
   #view-pagamentos [data-pag-total] {min-width:0;padding:12px;}
   #view-pagamentos .mg-pag-expense {grid-template-columns:auto minmax(0,1fr) auto;align-items:center;}
-  #view-pagamentos .mg-pag-meta {min-width:0;}
   #view-pagamentos .mg-pag-expense [data-pag-acao] {grid-column:2/-1;justify-self:stretch;}
   #view-pagamentos .mg-pag-expense .mg-pag-state {grid-column:2/-1;}
   #view-pagamentos [data-pag-check] {width:20px;height:20px;margin:0;}
   #view-pagamentos .mg-pag-values {grid-template-columns:repeat(3,minmax(0,1fr));}
   #view-pagamentos .mg-pag-values strong {display:block;}
   #view-pagamentos .mg-pag-invoice [data-reverter-fat] {display:inline-flex;align-items:center;}
+}
+</style>
+<style id="mgMobileBudgetTagsCSS">
+:is(#view-orcamento,#view-tags) :is(input,select,button):focus-visible {
+  outline:2px solid #b45309;
+  outline-offset:2px;
+}
+html.dark :is(#view-orcamento,#view-tags) :is(input,select,button):focus-visible {outline-color:#fbbf24;}
+:is(.mg-budget-name,.mg-tag-name) {min-width:0;overflow-wrap:anywhere;}
+@media (max-width:1023px) {
+  #view-orcamento [data-meta-cat], #view-tags [data-del-tag], #formNovaTag > * {min-height:44px;}
+  #view-tags [data-del-tag] {min-width:44px;}
+  #formNovaTag {display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;}
+  #formNovaTag input {min-width:0;width:100%;box-sizing:border-box;}
+  #formNovaTag button {grid-column:1/-1;}
+  #orcamentoGrid .mg-budget-heading {align-items:flex-start;}
+  #orcamentoGrid .mg-budget-meta {flex-shrink:0;}
+  #tagsGrid .mg-tag-name {white-space:normal;}
+}
+</style>
+<style id="mgMobileReportsCSS">
+:is(#view-anual,.mg-report-year) :is(button,[tabindex]):focus-visible {outline:2px solid #b45309;outline-offset:2px;}
+html.dark :is(#view-anual,.mg-report-year) :is(button,[tabindex]):focus-visible {outline-color:#fbbf24;}
+#view-anual .mg-report-panel {min-width:0;}
+#view-anual .mg-report-rank-label {min-width:0;overflow-wrap:anywhere;}
+#view-anual .mg-report-table {max-width:100%;overscroll-behavior-x:contain;}
+@media (min-width:768px) {#view-anual .mg-report-back {display:none;}}
+@media (max-width:1023px) {
+  #view-anual .mg-report-kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  #view-anual .mg-report-kpis > div {min-width:0;padding:12px;overflow-wrap:anywhere;}
+  #view-anual .mg-report-kpis [id] {font-size:clamp(1rem,4.2vw,1.5rem);}
+  :is(#mgHeader .mg-report-year button,#view-anual .btn-voltar-aba) {min-height:44px;min-width:44px;}
+  #view-anual .mg-report-panel {padding:12px;}
+  #view-anual .mg-report-chart-heading {flex-wrap:wrap;gap:8px;}
+  #anualChart12Meses {grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;}
+  #anualChart12Meses .mg-report-bar {width:clamp(3px,1.25vw,8px);}
+  #anualChart12Meses .mg-report-month {font-size:9px;}
+  #view-anual .mg-report-table table {min-width:31rem;}
+  #view-anual .mg-report-rank {gap:8px;}
 }
 </style>
 <style id="mgMobileNavCSS">
@@ -1002,6 +1017,8 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
 .mg-bank-chiprow{display:flex;align-items:center;gap:8px}.mg-bank-contact{font-size:18px;letter-spacing:-2px;opacity:.8}.mg-bank-chip{background:linear-gradient(135deg,#fff3c5,#b29b64 48%,#f9dda0);width:35px;height:26px}.mg-bank-label{font-size:11px;line-height:1.25;color:#fff;opacity:.86}.mg-bank-amount{font-size:clamp(21px,7vw,30px)!important;line-height:1.15}.mg-bank-meter{display:grid;gap:4px}.mg-bank-meter .h-2{height:5px}.mg-bank-bottom{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:end;font-size:14px;line-height:1.25}.mg-bank-brand:empty{display:none}.mg-bank-brand[data-brand="Mastercard"]{font-size:9px;font-style:normal;display:grid;justify-items:center;gap:2px}.mg-bank-brand[data-brand="Mastercard"]:before{content:"";width:39px;height:23px;background:radial-gradient(circle at 32% 50%,#eb001b 0 11px,transparent 12px),radial-gradient(circle at 68% 50%,#f79e1b 0 11px,transparent 12px)}.mg-bank-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;overflow-wrap:anywhere}.mg-bank-extra .text-xs{font-size:11px}.mg-bank-face[data-finish="classic"]::after{background:none}
 @media(max-width:380px){.mg-bank-face{padding:13px!important;gap:7px!important}.mg-bank-bottom{font-size:12px;gap:5px}.mg-bank-label{font-size:10px}.mg-bank-extra{font-size:12px}}
 </style>
+<meta name="mg-privacidade-responsavel" content="Francisco Douglas">
+<meta name="mg-privacidade-contato" content="fdouglas1825@gmail.com">
 </head>
 <body class="min-h-screen flex overflow-x-hidden bg-[#f7f8fa] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors">
 
@@ -1087,6 +1104,9 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12m-9 0V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 .7 11a1 1 0 0 0 1 .9h6.6a1 1 0 0 0 1-.9L17 7"/></svg>
             <span class="sidebar-label truncate">Remover exemplos</span>
           </button>
+          <button type="button" id="sideBtnPrivacidade" title="Privacidade e dados" aria-label="Privacidade e dados" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <span aria-hidden="true" class="w-5 shrink-0 text-center">ⓘ</span><span class="sidebar-label truncate">Privacidade e dados</span>
+          </button>
           <button aria-label="Zerar painel" title="Zerar painel" type="button" id="sideBtnZerar" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-zinc-800 transition">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
             <span class="sidebar-label truncate">Zerar painel</span>
@@ -1130,7 +1150,7 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
           Sair
         </button></div></div></div><div class="mg-head-bottom"><div class="mg-head-page"><button id="btnVoltarTopo" type="button" hidden class="btn-voltar-aba flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition">
           <span>← Voltar</span>
-        </button><div><strong id="mgPageTitle">Início</strong><small id="mgPageSubtitle">Visão geral das suas finanças</small></div></div><div class="mg-head-period"><div class="flex items-center gap-1 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl px-1.5 sm:px-2 py-1">
+        </button><div><strong id="mgPageTitle">Início</strong><small id="mgPageSubtitle">Visão geral das suas finanças</small></div></div><div class="mg-head-period"><div id="mgPeriodoMensal" class="flex items-center gap-1 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl px-1.5 sm:px-2 py-1">
           <button type="button" id="btnPrevMonth" class="p-1.5 rounded-lg text-zinc-500 hover:bg-white dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-white transition" title="Mês anterior" aria-label="Mês anterior">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
@@ -1138,6 +1158,10 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
           <button type="button" id="btnNextMonth" class="p-1.5 rounded-lg text-zinc-500 hover:bg-white dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-white transition" title="Próximo mês" aria-label="Próximo mês">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
+        </div><div id="mgPeriodoAnual" hidden role="group" aria-label="Ano do relatório" class="mg-report-year flex items-center gap-1 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl px-1.5 sm:px-2 py-1">
+          <button type="button" id="btnAnoAnterior" aria-label="Ano anterior" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-zinc-700">◀</button>
+          <span id="relatorioAnoAtual" aria-live="polite" class="px-2 tabular-nums text-sm font-semibold"></span>
+          <button type="button" id="btnAnoProximo" aria-label="Próximo ano" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-zinc-700">▶</button>
         </div><button type="button" id="btnOpenModal" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-zinc-950 text-xs sm:text-sm font-bold shadow-sm transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           <span class="hidden sm:inline">Novo lançamento</span><span class="sm:hidden">Novo</span>
@@ -1708,23 +1732,11 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
 
       <!-- VISÃO 5: RELATÓRIO ANUAL (12 MESES) -->
       <section id="view-anual" class="view-section hidden space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <button type="button" class="btn-voltar-aba px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition">← Voltar</button>
-            <div>
-              <h1 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white">Relatório Anual Consolidado (12 meses)</h1>
-              <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Evolução mensal de receitas, despesas, saldo acumulado e ranking anual por tag</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-2 py-1 text-xs font-bold">
-            <button type="button" id="btnAnoAnterior" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">◀</button>
-            <span id="relatorioAnoAtual" class="px-2 tabular-nums text-sm">2026</span>
-            <button type="button" id="btnAnoProximo" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">▶</button>
-          </div>
-        </div>
+        <h1 class="sr-only">Relatório Anual Consolidado</h1>
+        <button type="button" class="mg-report-back btn-voltar-aba px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition">← Voltar</button>
 
         <!-- KPIs Anuais -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="mg-report-kpis grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm">
             <span class="text-xs font-medium text-zinc-500">Receitas no Ano</span>
             <div id="anualTotalReceitas" class="text-2xl font-extrabold tabular-nums text-emerald-600 mt-1">R$ 0,00</div>
@@ -1745,16 +1757,16 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
 
         <!-- Gráfico 12 Meses + Ranking Anual por Tag -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-8 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
+          <div class="mg-report-panel lg:col-span-8 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm space-y-4">
+            <div class="mg-report-chart-heading flex items-center justify-between">
               <h2 class="text-base font-bold text-zinc-900 dark:text-white">Evolução Mensal (Jan — Dez)</h2>
               <div class="flex items-center gap-3 text-xs font-semibold">
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Receitas</span>
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-500"></span>Despesas</span>
               </div>
             </div>
-            <div id="anualChart12Meses" class="h-56 grid grid-cols-12 gap-1.5 items-end pt-4 border-b border-zinc-100 dark:border-zinc-800 pb-2"></div>
-            <div class="overflow-x-auto">
+            <div id="anualChart12Meses" aria-hidden="true" class="h-56 grid grid-cols-12 gap-1.5 items-end pt-4 border-b border-zinc-100 dark:border-zinc-800 pb-2"></div>
+            <div class="mg-report-table overflow-x-auto" role="region" aria-label="Tabela mensal do relatório anual" tabindex="0">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="border-b border-zinc-100 dark:border-zinc-800 text-[11px] font-bold uppercase text-zinc-400">
@@ -1770,7 +1782,7 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
             </div>
           </div>
 
-          <div class="lg:col-span-4 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm space-y-4">
+          <div class="mg-report-panel lg:col-span-4 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm space-y-4">
             <h2 class="text-base font-bold text-zinc-900 dark:text-white">Ranking Anual de Despesas por Tag</h2>
             <div id="anualRankingTags" class="space-y-3"></div>
           </div>
@@ -1788,11 +1800,11 @@ html.dark :is(#cadastroCartaoMG,#cadastroContaMG,.mg-bank-edit) :is(input:not([t
             </div>
           </div>
           <form id="formNovaTag" class="flex items-center gap-2">
-            <select id="novaTagTipo" class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-xs font-semibold">
+            <select id="novaTagTipo" aria-label="Tipo da tag" class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-xs font-semibold">
               <option value="gasto">Despesa</option>
               <option value="ganho">Receita</option>
             </select>
-            <input id="novaTagNome" placeholder="Nome da nova tag..." maxlength="28" required class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-gold">
+            <input id="novaTagNome" aria-label="Nome da nova tag" placeholder="Nome da nova tag..." maxlength="28" required class="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-gold">
             <button type="submit" class="px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-zinc-950 text-xs font-bold transition">Criar tag</button>
           </form>
         </div>
@@ -2093,9 +2105,9 @@ function setStatus(msg) {
 }
 
 const pilhaMG=[];let filaMG=Promise.resolve();
-function dialogoMG(msg,tipo='info'){const executar=()=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='mg-dialog';const dark=document.documentElement.classList.contains('dark');d.style.cssText=`background:${dark?'#18181b':'#fff'};color:${dark?'#fafafa':'#18181b'};border:1px solid ${dark?'#52525b':'#d4d4d8'};border-radius:18px;padding:24px;width:min(92vw,460px);max-height:85vh;overflow:auto;box-shadow:0 20px 60px #0005`;d.innerHTML='<h2 style="font-size:20px;font-weight:bold;margin-bottom:12px">Meus Gastos</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere"></p><form method="dialog" style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap"></form><small style="opacity:.7">ESC para fechar</small>';d.querySelector('p').textContent=String(msg);const f=d.querySelector('form');if(tipo==='prompt'){const i=document.createElement('input');i.className='border rounded p-2 bg-transparent';i.name='resposta';f.append(i);}if(tipo!=='info'){const b=document.createElement('button');b.type='button';b.textContent='Cancelar';b.className='border rounded-lg px-4 py-2';b.onclick=()=>d.close('cancel');f.append(b);}const ok=document.createElement('button');ok.value='ok';ok.textContent=tipo==='confirm'?'Confirmar':'OK';ok.className='bg-amber-400 text-black font-bold rounded-lg px-4 py-2';f.append(ok);d.addEventListener('cancel',e=>{e.preventDefault();d.close('cancel');});d.addEventListener('close',()=>{const v=d.returnValue==='ok'?(tipo==='prompt'?f.elements.resposta.value:true):false;d.remove();resolve(v);},{once:true});document.body.append(d);d.showModal();if(tipo==='confirm')f.querySelector('button').focus();});const p=filaMG.then(executar);filaMG=p.catch(()=>{});return p;}
+function dialogoMG(msg,tipo='info',aoConfirmar){const executar=()=>new Promise(resolve=>{const d=document.createElement('dialog');d.className='mg-dialog';const dark=document.documentElement.classList.contains('dark');d.style.cssText=`background:${dark?'#18181b':'#fff'};color:${dark?'#fafafa':'#18181b'};border:1px solid ${dark?'#52525b':'#d4d4d8'};border-radius:18px;padding:24px;width:min(92vw,460px);max-height:85vh;overflow:auto;box-shadow:0 20px 60px #0005`;d.innerHTML='<h2 style="font-size:20px;font-weight:bold;margin-bottom:12px">Meus Gastos</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere"></p><form method="dialog" style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap"></form><small style="opacity:.7">ESC para fechar</small>';d.querySelector('h2').id='mg-dialogo-titulo';d.querySelector('p').id='mg-dialogo-mensagem';d.setAttribute('aria-labelledby','mg-dialogo-titulo');d.setAttribute('aria-describedby','mg-dialogo-mensagem');d.querySelector('p').textContent=String(msg);const f=d.querySelector('form');if(tipo==='prompt'){const i=document.createElement('input');i.className='border rounded p-2 bg-transparent';i.name='resposta';f.append(i);}if(tipo!=='info'){const b=document.createElement('button');b.type='button';b.textContent='Cancelar';b.className='border rounded-lg px-4 py-2';b.onclick=()=>d.close('cancel');f.append(b);}const ok=document.createElement('button');ok.value='ok';ok.textContent=tipo==='confirm'?'Confirmar':'OK';ok.className='bg-amber-400 text-black font-bold rounded-lg px-4 py-2';f.append(ok);if(aoConfirmar)f.addEventListener('submit',e=>{if(e.submitter===ok)aoConfirmar();});d.addEventListener('cancel',e=>{e.preventDefault();d.close('cancel');});d.addEventListener('close',()=>{const v=d.returnValue==='ok'?(tipo==='prompt'?f.elements.resposta.value:true):false;d.remove();resolve(v);},{once:true});document.body.append(d);d.showModal();if(tipo==='confirm')f.querySelector('button').focus();});const p=filaMG.then(executar);filaMG=p.catch(()=>{});return p;}
 function avisarMG(msg){void dialogoMG(msg);}
-function confirmarMG(msg){return dialogoMG(msg,'confirm');}
+function confirmarMG(msg,aoConfirmar){return dialogoMG(msg,'confirm',aoConfirmar);}
 function perguntarMG(msg){return dialogoMG(msg,'prompt');}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;const menu=[...document.querySelectorAll('details[open]')].find(x=>x.querySelector('[data-editar-card]')&&x.getClientRects().length);if(menu){menu.open=false;e.preventDefault();return;}const el=[...pilhaMG].reverse().find(x=>x.style.display!=='none');if(el){e.preventDefault();if(el.id==='modalDia')fecharModalDia();else ocultarModal(el);}});
 function mostrarModal(el) {
@@ -2719,6 +2731,10 @@ function selecionarAbaFinanceiraMG(tipo){
 function mudarVisao(novaVisao, pushHistory = true) {
   if (!novaVisao) return;
   if(novaVisao === "contas") selecionarAbaFinanceiraMG("cartoes");
+  const eRelatorio = novaVisao === "anual";
+  if (eRelatorio && visaoAtual !== "anual") anoRelatorioAtual = Number(($('mes').value || mesAtual()).slice(0, 4));
+  $('mgPeriodoMensal').hidden = eRelatorio;
+  $('mgPeriodoAnual').hidden = !eRelatorio;
   visaoAtual = novaVisao;
   const titulosMG = {inicio:['Início','Visão geral das suas finanças'],transacoes:['Transações & Futuros','Gerencie suas movimentações'],pagamentos:['Controle de pagamentos','Acompanhe suas obrigações'],orcamento:['Orçamento','Planeje seus gastos'],contas:['Contas & Cartão','Saldos e limites de crédito'],anual:['Relatório anual','Evolução financeira'],tags:['Tags & Categorias','Organize seus lançamentos']};
   if ($('mgPageTitle') && titulosMG[novaVisao]) { $('mgPageTitle').textContent=titulosMG[novaVisao][0]; $('mgPageSubtitle').textContent=titulosMG[novaVisao][1]; }
@@ -2814,13 +2830,13 @@ function renderTags() {
       <div class="flex items-center gap-3 min-w-0">
         <span class="w-3 h-3 rounded-full shrink-0" style="background:${c.cor}"></span>
         <div class="min-w-0">
-          <div class="font-bold text-sm text-zinc-900 dark:text-white truncate">${esc(c.tag)}</div>
+          <div class="mg-tag-name font-bold text-sm text-zinc-900 dark:text-white truncate">${esc(c.tag)}</div>
           <div class="text-[11px] text-zinc-400">${c.tipo === "ganho" ? "Receita" : "Despesa"} no mês</div>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <strong class="text-sm font-extrabold tabular-nums ${c.tipo === "ganho" ? "text-emerald-600" : "text-red-600"}">${brl(c.val)}</strong>
-        ${c.podeRemover ? `<button type="button" data-del-tag="${c.tipo}" data-tag-nome="${esc(c.tag)}" class="text-xs text-red-600 hover:underline font-semibold">✕</button>` : ""}
+        ${c.podeRemover ? `<button type="button" aria-label="Remover tag ${esc(c.tag)} de ${c.tipo === 'ganho' ? 'receita' : 'despesa'}" data-del-tag="${c.tipo}" data-tag-nome="${esc(c.tag)}" class="text-xs text-red-600 hover:underline font-semibold">✕</button>` : ""}
       </div>
     </div>
   `).join("");
@@ -3236,12 +3252,12 @@ function renderOrcamento() {
     const estourou = meta > 0 && gasto > meta;
     return `
       <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 shadow-sm space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-sm font-bold text-zinc-900 dark:text-white">${esc(cat)}</strong>
-          <div class="flex items-center gap-1.5 text-xs">
+        <div class="mg-budget-heading flex items-center justify-between gap-2">
+          <strong class="mg-budget-name text-sm font-bold text-zinc-900 dark:text-white">${esc(cat)}</strong>
+          <label class="mg-budget-meta flex items-center gap-1.5 text-xs">
             <span class="text-zinc-400">Meta R$</span>
-            <input type="number" min="0" step="10" data-meta-cat="${esc(cat)}" value="${meta > 0 ? meta : ""}" placeholder="Sem meta" class="w-24 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2 py-1 text-right font-bold tabular-nums">
-          </div>
+            <input type="number" aria-label="Meta de ${esc(cat)} em reais" min="0" step="10" data-meta-cat="${esc(cat)}" value="${meta > 0 ? meta : ""}" placeholder="Sem meta" class="w-24 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2 py-1 text-right font-bold tabular-nums">
+          </label>
         </div>
         <div class="flex justify-between text-xs tabular-nums">
           <span class="${estourou ? "text-red-600 font-bold" : "text-zinc-600 dark:text-zinc-300"}">Gasto: ${brl(gasto)}</span>
@@ -3324,20 +3340,21 @@ function renderRelatorioAnual() {
   if ($("anualTotalReceitas")) $("anualTotalReceitas").textContent = brl(totR);
   if ($("anualTotalDespesas")) $("anualTotalDespesas").textContent = brl(totD);
   if ($("anualResultado")) $("anualResultado").textContent = brl(resAno);
-  if ($("anualTaxaPoupanca")) $("anualTaxaPoupanca").textContent = `${taxaMedia.toFixed(1).replace(".", ",")}%`;
+  if ($("anualTaxaPoupanca")) $("anualTaxaPoupanca").textContent = ocultarValores ? "•••" : `${taxaMedia.toFixed(1).replace(".", ",")}%`;
 
   if ($("anualChart12Meses")) {
+    $("anualChart12Meses").hidden = ocultarValores;
     const maxV = Math.max(1, ...dadosMeses.flatMap(x => [x.r, x.d]));
-    $("anualChart12Meses").innerHTML = dadosMeses.map(dm => {
+    $("anualChart12Meses").innerHTML = ocultarValores ? "" : dadosMeses.map(dm => {
       const hR = Math.max(3, Math.round((dm.r / maxV) * 165));
       const hD = Math.max(3, Math.round((dm.d / maxV) * 165));
       return `
         <div class="flex flex-col items-center justify-end h-full gap-1">
           <div class="flex items-end gap-0.5 h-44">
-            <span class="w-2 rounded-t bg-emerald-500" style="height:${hR}px"></span>
-            <span class="w-2 rounded-t bg-red-500" style="height:${hD}px"></span>
+            <span class="mg-report-bar w-2 rounded-t bg-emerald-500" style="height:${hR}px"></span>
+            <span class="mg-report-bar w-2 rounded-t bg-red-500" style="height:${hD}px"></span>
           </div>
-          <span class="text-[10px] font-semibold text-zinc-500">${dm.nome}</span>
+          <span class="mg-report-month text-[10px] font-semibold text-zinc-500">${dm.nome}</span>
         </div>
       `;
     }).join("");
@@ -3346,7 +3363,7 @@ function renderRelatorioAnual() {
   if ($("anualTabelaMeses")) {
     $("anualTabelaMeses").innerHTML = dadosMeses.map(dm => `
       <tr>
-        <td class="py-2 px-2 font-semibold">${dm.nome}/${anoRelatorioAtual}</td>
+        <th scope="row" class="py-2 px-2 font-semibold">${dm.nome}/${anoRelatorioAtual}</th>
         <td class="py-2 px-2 text-right text-emerald-600 font-semibold">${brl(dm.r)}</td>
         <td class="py-2 px-2 text-right text-red-600 font-semibold">${brl(dm.d)}</td>
         <td class="py-2 px-2 text-right font-bold ${dm.res >= 0 ? "text-zinc-900 dark:text-white" : "text-red-600"}">${brl(dm.res)}</td>
@@ -3364,13 +3381,13 @@ function renderRelatorioAnual() {
         const pct = totD > 0 ? (val / totD) * 100 : 0;
         return `
           <div class="space-y-1">
-            <div class="flex justify-between text-xs font-semibold">
-              <span>${idx + 1}. ${esc(tag)}</span>
-              <span class="tabular-nums">${brl(val)} (${pct.toFixed(0)}%)</span>
+            <div class="mg-report-rank flex justify-between text-xs font-semibold">
+              <span class="mg-report-rank-label">${idx + 1}. ${esc(tag)}</span>
+              <span class="tabular-nums">${brl(val)}${ocultarValores ? "" : ` (${pct.toFixed(0)}%)`}</span>
             </div>
-            <div class="h-1.5 w-full bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+            ${ocultarValores ? "" : `<div class="h-1.5 w-full bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
               <div class="h-full rounded-full bg-brand-gold" style="width:${pct.toFixed(1)}%"></div>
-            </div>
+            </div>`}
           </div>
         `;
       }).join("");
@@ -3637,34 +3654,55 @@ function confirmarGanhoFuturo(id) {
   mostrarDesfazer(`Ganho futuro "${fut.desc}" confirmado como receita!`);
 }
 
+async function conectarGoogleDrive(token) {
+  if (!token) return;
+  driveLiberado = false;
+  driveAccessToken = token;
+  try { localStorage.setItem(GOOGLE_FLAG, "1"); } catch (e) {}
+  if ($("bGoogleLogin")) $("bGoogleLogin").hidden = true;
+  if ($("bGoogleLogout")) $("bGoogleLogout").hidden = false;
+  await obterPerfilGoogle();
+  await carregarDoDrive();
+}
+
 function iniciarTokenClient() {
   if (!window.google?.accounts?.oauth2 || tokenClient) return;
   tokenClient = window.google.accounts.oauth2.initTokenClient({
     client_id: GOOGLE_CLIENT_ID,
+    error_callback: () => setStatus("A janela do Google foi bloqueada ou fechada. Permita pop-ups para este endereço e tente novamente."),
     scope: DRIVE_SCOPE,
     callback: async resp => {
       if (resp.error) {
         atualizarSyncUI("Cache local", null, "bg-amber-500");
         return;
       }
-      driveLiberado = false;
-      driveAccessToken = resp.access_token;
-      try { localStorage.setItem(GOOGLE_FLAG, "1"); } catch (e) {}
-      if ($("bGoogleLogin")) $("bGoogleLogin").hidden = true;
-      if ($("bGoogleLogout")) $("bGoogleLogout").hidden = false;
-      await obterPerfilGoogle();
-      await carregarDoDrive();
+      await conectarGoogleDrive(resp.access_token);
     }
   });
 }
 
-$("bGoogleLogin")?.addEventListener("click", () => {
+$("bGoogleLogin")?.addEventListener("click", async ({ currentTarget: botao }) => {
   try {
     iniciarTokenClient();
-    if (tokenClient) tokenClient.requestAccessToken({ prompt: "consent" });
-    else setStatus("Login Google indisponível neste ambiente.");
+    if (tokenClient) {
+      tokenClient.requestAccessToken({ prompt: "consent" });
+      return;
+    }
+    if (!/^https?:$/.test(location.protocol) || !navigator.onLine) {
+      setStatus("Conecte-se à internet e abra o aplicativo por HTTP ou HTTPS para usar o Google Drive.");
+      return;
+    }
+    botao.disabled = true;
+    setStatus("O login com Google permite sincronizar uma cópia dos seus dados financeiros na área privada do aplicativo no Drive.");
+    await carregarScriptExterno("https://accounts.google.com/gsi/client", () => !!window.google?.accounts?.oauth2,
+      "Não foi possível carregar o login Google.");
+    iniciarTokenClient();
+    // O clique seguinte mantém a ativação do usuário necessária para a janela de login.
+    setStatus("Login Google preparado. Clique em Entrar com Google novamente para continuar.");
   } catch (e) {
     setStatus("Não foi possível iniciar o login Google.");
+  } finally {
+    botao.disabled = false;
   }
 });
 
@@ -3679,11 +3717,18 @@ $("bGoogleLogout")?.addEventListener("click", () => {
   if ($("bGoogleLogin")) $("bGoogleLogin").hidden = false;
   if ($("bGoogleLogout")) $("bGoogleLogout").hidden = true;
   atualizarSyncUI("Cache local", "Modo local ativo — entre com o Google para sincronizar no seu Drive (appDataFolder).", "bg-amber-500");
+  setStatus("Google Drive desconectado. Os dados locais e a cópia já sincronizada foram mantidos.");
 });
 
 // Navegação, formulários e controles principais
 document.querySelectorAll(".nav-item[data-nav]").forEach(btn => {
-  btn.addEventListener("click", () => mudarVisao(btn.getAttribute("data-nav")));
+  btn.addEventListener("click", () => {
+    const destino = btn.getAttribute("data-nav");
+    if (matchMedia("(max-width:1023px)").matches) {
+      $("btnCloseMobile")?.click();
+    }
+    mudarVisao(destino);
+  });
 });
 document.querySelectorAll(".nav-jump[data-nav]").forEach(btn => {
   btn.addEventListener("click", () => mudarVisao(btn.getAttribute("data-nav")));
@@ -4998,6 +5043,23 @@ function limparTextoDescricao(linha) {
 const RUIDO_PDF = /^(saldo|total|p[aá]gina|pag\.|descri[cç][aã]o|hist[oó]rico|data|valor|extrato|ag[eê]ncia|conta|cpf|cnpj|per[ií]odo|hoje|emitido|lan[cç]amentos?|movimenta[cç][aã]o|r\$)\b/i;
 const LINHA_IGNORAR_EXTRATO = /saldo\s*(inicial|final|anterior|do\s*dia)|extrato\s*de\s*conta|detalhe\s*dos\s*movimentos|ag[eê]ncia:|conta:|^\d+\/\d+$/i;
 
+function descricaoLinhaExtrato(texto) {
+  const semHorario = String(texto || "").replace(
+    /(^|[\s;,:–-])(?:[01]?\d|2[0-3])\s*(?:h|:)\s*[0-5]\d(?::[0-5]\d)?(?=[\s;,:–-]|$)/gi, "$1");
+  return limparTextoDescricao(semHorario).replace(/^[\s;,:–-]+/, "");
+}
+
+function ehSaldoDiarioExtrato(texto) {
+  return /^saldo\s+(?:di[aá]rio|do\s+dia)\b/i.test(descricaoLinhaExtrato(texto));
+}
+
+function selecionarMovimentoExtrato(item, veioDePdf) {
+  const descricao = item.desc;
+  if (/pagamento.*(?:fatura|cart[aã]o)/i.test(descricao)) return false;
+  if (veioDePdf && item.tipo === "gasto" && /\bpix\b/i.test(descricao)) return true;
+  return !/transfer/i.test(descricao);
+}
+
 function extrairItensDeTextoExtrato(texto, anoFallback) {
   const rawTexto = String(texto || "").replace(/\u00a0/g, " ");
   const linhas = rawTexto.split(/\r?\n/);
@@ -5231,20 +5293,13 @@ function serialExcelParaDataISO(numVal) {
 }
 
 async function parseXLSXBuffer(arrayBuffer, anoFallback) {
-  if (!window.XLSX && location.protocol.indexOf("http") === 0 && navigator.onLine) {
-    await new Promise(resolve => {
-      const ini = Date.now();
-      const s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-      s.async = true;
-      document.head.appendChild(s);
-      const t = setInterval(() => {
-        if (window.XLSX || Date.now() - ini > 4000) {
-          clearInterval(t);
-          resolve();
-        }
-      }, 100);
-    });
+  if (!window.XLSX && /^https?:$/.test(location.protocol) && navigator.onLine) {
+    try {
+      await carregarScriptExterno("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+        () => typeof window.XLSX?.read === "function", "Não foi possível carregar o leitor de planilhas.");
+    } catch {
+      // O leitor local de planilhas continua disponível como alternativa.
+    }
   }
 
   if (window.XLSX) {
@@ -5359,33 +5414,45 @@ async function parseXLSXBuffer(arrayBuffer, anoFallback) {
 }
 
 const PDFJS_VER = "3.11.174";
-function carregarScriptExterno(src, msgErro) {
-  return new Promise((res, rej) => {
-    const sc = document.createElement("script");
-    sc.src = src;
-    sc.onload = res;
-    sc.onerror = () => rej(new Error(msgErro));
-    document.head.appendChild(sc);
+const scriptsExternosPendentes = new Map();
+function carregarScriptExterno(src, disponivel, msgErro) {
+  if (disponivel()) return Promise.resolve();
+  if (scriptsExternosPendentes.has(src)) return scriptsExternosPendentes.get(src);
+
+  const pendente = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.referrerPolicy = "no-referrer";
+    const concluir = carregou => {
+      clearTimeout(prazo);
+      script.onload = script.onerror = null;
+      if (carregou && disponivel()) resolve();
+      else {
+        script.remove();
+        reject(new Error(msgErro));
+      }
+    };
+    const prazo = setTimeout(() => concluir(false), 12000);
+    script.onload = () => concluir(true);
+    script.onerror = () => concluir(false);
+    document.head.appendChild(script);
+  }).finally(() => {
+    scriptsExternosPendentes.delete(src);
   });
+  scriptsExternosPendentes.set(src, pendente);
+  return pendente;
 }
 
 async function carregarPdfJs() {
   const base = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VER}/`;
   const pronto = () => window.pdfjsLib && typeof window.pdfjsLib.getDocument === "function";
-  if (!pronto()) {
-    // O <head> já tenta carregar o pdf.js: espera um pouco antes de carregar por conta própria
-    const jaExiste = Array.from(document.scripts).some(sc => (sc.src || "").includes("pdf.min.js"));
-    const ini = Date.now();
-    while (jaExiste && !pronto() && Date.now() - ini < 5000) {
-      await new Promise(r => setTimeout(r, 120));
-    }
-    if (!pronto()) await carregarScriptExterno(base + "pdf.min.js", "Não foi possível carregar o leitor de PDF. Verifique a conexão.");
-  }
+  await carregarScriptExterno(base + "pdf.min.js", pronto,
+    "Não foi possível carregar o leitor de PDF. Verifique a conexão.");
   // Worker carregado como script comum: o pdf.js o executa na thread principal,
   // sem precisar de Web Worker / blob (que alguns ambientes bloqueiam).
-  if (!window.pdfjsWorker) {
-    await carregarScriptExterno(base + "pdf.worker.min.js", "Não foi possível carregar o módulo de leitura de PDF.");
-  }
+  await carregarScriptExterno(base + "pdf.worker.min.js", () => !!window.pdfjsWorker,
+    "Não foi possível carregar o módulo de leitura de PDF.");
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
   return window.pdfjsLib;
 }
@@ -5395,7 +5462,7 @@ async function extrairLinhasPDF(arrayBuffer) {
   const pdfjs = await carregarPdfJs();
   let pdf;
   try {
-    pdf = await pdfjs.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)) }).promise;
+    pdf = await pdfjs.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)), isEvalSupported: false }).promise;
   } catch (e) {
     if (e?.name === "PasswordException") throw new Error("PDF protegido por senha. Remova a senha e tente novamente.");
     throw e;
@@ -5459,7 +5526,8 @@ function extrairItensDePDFPosicional(linhasPdf, anoFallback) {
 
   const ehTextoDescricao = (l) =>
     l && !RE_DATA_INICIO.test(l.texto) && extrairTokensValorLinha(l.texto).length === 0 &&
-    !LINHA_IGNORAR_EXTRATO.test(l.texto) && !RUIDO_PDF.test(l.texto) && !extrairDataPorExtensoPT(l.texto, anoRef);
+    !ehSaldoDiarioExtrato(l.texto) && !LINHA_IGNORAR_EXTRATO.test(l.texto) &&
+    !RUIDO_PDF.test(l.texto) && !extrairDataPorExtensoPT(l.texto, anoRef);
 
   for (const L of paginas.values()) {
     L.sort((a, b) => a.y - b.y);
@@ -5472,6 +5540,11 @@ function extrairItensDePDFPosicional(linhasPdf, anoFallback) {
       const resto = ln.texto.slice(m[0].length).trim();
       const toks = extrairTokensValorLinha(resto);
       if (!toks.length) continue;
+      const gap = Math.max(11, (ln.h || 10) * 1.6);
+      const prev = L[i - 1], next = L[i + 1];
+      const naLinha = limparTextoDescricao(resto);
+      if (ehSaldoDiarioExtrato(resto) || (!descricaoLinhaExtrato(resto) && prev && ln.y - prev.y <= gap &&
+          !extrairTokensValorLinha(prev.texto).length && ehSaldoDiarioExtrato(prev.texto))) continue;
 
       const dataIso = normalizarDataExtrato(m[1].replace(/\./g, "/"), anoRef);
       if (!dataIso) continue;
@@ -5481,8 +5554,6 @@ function extrairItensDePDFPosicional(linhasPdf, anoFallback) {
       const valorAbs = Math.round(Math.abs(escolhido.valor) * 100) / 100;
       if (!(valorAbs > 0)) continue;
 
-      const gap = Math.max(11, (ln.h || 10) * 1.6);
-      const prev = L[i - 1], next = L[i + 1];
       let abaixo = "";
       if (next && !consumidas.has(i + 1) && next.y - ln.y <= gap && ehTextoDescricao(next)) {
         consumidas.add(i + 1);
@@ -5494,8 +5565,6 @@ function extrairItensDePDFPosicional(linhasPdf, anoFallback) {
         consumidas.add(i - 1);
         acima = limparTextoDescricao(prev.texto);
       }
-      const naLinha = limparTextoDescricao(resto);
-
       let desc = [acima, naLinha, abaixo].filter(Boolean).join(" ").replace(/\s{2,}/g, " ").trim();
       if (!desc) desc = tipo === "ganho" ? "Receita Importada" : "Despesa Importada";
       desc = desc.slice(0, 60);
@@ -5514,6 +5583,17 @@ function extrairItensDePDFPosicional(linhasPdf, anoFallback) {
     }
   }
   return itens;
+}
+
+function extrairMovimentosExtratoPDF(pdf, ano, permitirCsv = false) {
+  const posicionais = pdf.linhas ? extrairItensDePDFPosicional(pdf.linhas, ano) : [];
+  if (posicionais.length) return posicionais;
+  const linhas = pdf.texto.split(/\r?\n/);
+  const texto = linhas.filter((linha, i) => !ehSaldoDiarioExtrato(linha) &&
+    !(i > 0 && ehSaldoDiarioExtrato(linhas[i - 1]) && !extrairTokensValorLinha(linhas[i - 1]).length &&
+      !descricaoLinhaExtrato(linha) && extrairTokensValorLinha(linha).length)).join("\n");
+  const movimentos = extrairItensDeTextoExtrato(texto, ano);
+  return movimentos.length || !permitirCsv ? movimentos : parseCSVTexto(texto, ano);
 }
 
 // Fallback offline (sem pdf.js) para PDFs com streams comprimidos, strings (...) ou hex <...>
@@ -5780,9 +5860,7 @@ async function processarArquivoImportacao(arq) {
       if (!textoPdf.trim()) {
         throw new Error("Este PDF não tem texto selecionável (provavelmente é escaneado). Exporte em OFX, CSV ou XLSX.");
       }
-      if (pdfLido.linhas) extraidos = extrairItensDePDFPosicional(pdfLido.linhas, anoFallback);
-      if (!extraidos.length) extraidos = extrairItensDeTextoExtrato(textoPdf, anoFallback);
-      if (!extraidos.length) extraidos = parseCSVTexto(textoPdf, anoFallback);
+      extraidos = extrairMovimentosExtratoPDF(pdfLido, anoFallback, true);
     } else {
       const txt = decodificarTexto(buf);
       if (/<OFX>|OFXHEADER:|<STMTTRN>/i.test(txt) || nomeLower.endsWith(".ofx") || nomeLower.endsWith(".qfx")) {
@@ -5990,6 +6068,23 @@ $("btnConfirmarImportacao")?.addEventListener("click", e => {
 });
 
 // Botões auxiliares do menu lateral (Carregar exemplo / Remover exemplos / Zerar painel / Exportar)
+function abrirPrivacidadeMG() {
+  const responsavel = document.querySelector('meta[name="mg-privacidade-responsavel"]')?.content;
+  const contato = document.querySelector('meta[name="mg-privacidade-contato"]')?.content;
+  const identificacao = responsavel && contato
+    ? `Responsável pela versão: ${responsavel}. Para solicitar acesso, correção ou exclusão de dados, use ${contato}.`
+    : "Versão de desenvolvimento. A identificação do responsável e o canal de privacidade precisam ser configurados antes da publicação.";
+  avisarMG([
+    identificacao,
+    "Neste dispositivo: lançamentos, contas e preferências ficam no navegador para manter seu painel disponível. Os dados e as cópias internas ficam no navegador até serem removidos. Ocultar valores protege apenas a visualização.",
+    "Google Drive: ao conectar a conta, o Google autentica o acesso e guarda uma cópia na área privada do aplicativo. Desconectar interrompe a sincronização. Para remover a cópia que permanece no Drive, abra as configurações do Google Drive, localize o aplicativo em Gerenciar aplicativos e procure a opção de excluir os dados ocultos do aplicativo.",
+    "Importação e exportação: os arquivos são lidos no navegador. PDF e XLSX podem carregar bibliotecas externas. Backups JSON e arquivos exportados são legíveis. Gerencie as cópias exportadas na pasta em que foram salvas.",
+    "Zerar painel remove lançamentos e ganhos futuros do painel e permite desfazer. Contas, categorias, metas e cópias separadas permanecem.",
+    "Para apagar os dados locais, feche as abas do aplicativo e remova os dados do site nas configurações do navegador. Isso também pode limpar dados de outros aplicativos no mesmo endereço. Se você abriu o HTML diretamente, consulte as opções do navegador para arquivos locais. As cópias exportadas e as do Google Drive precisam ser removidas separadamente."
+  ].join("\n\n"));
+}
+$("sideBtnPrivacidade")?.addEventListener("click", abrirPrivacidadeMG);
+$("wlPrivacidade")?.addEventListener("click", abrirPrivacidadeMG);
 $("sideBtnExport")?.addEventListener("click", () => {
   mudarVisao("transacoes");
   if ($("expBox")) $("expBox").hidden = false;
@@ -6014,13 +6109,58 @@ $("sideBtnLimparDemo")?.addEventListener("click", () => {
   mostrarDesfazer("Exemplos removidos.");
 });
 $("sideBtnZerar")?.addEventListener("click", () => {
-  prepararDesfazer();
-  gastos = [];
-  ganhosFuturos = [];
-  excluidos = [];
-  salvar();
-  renderTudo();
-  mostrarDesfazer("Painel zerado.");
+  if (driveAccessToken) {
+    avisarMG("Desconecte o Google Drive antes de zerar o painel local.");
+    return;
+  }
+  if ($("dialogZerarPainel")) return;
+  const dialogo = document.createElement("dialog");
+  dialogo.id = "dialogZerarPainel";
+  dialogo.className = "mg-dialog rounded-2xl p-5 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white";
+  dialogo.style.width = "min(92vw,440px)";
+  dialogo.setAttribute("aria-labelledby", "tituloZerarPainel");
+  dialogo.setAttribute("aria-describedby", "avisoZerarPainel");
+  dialogo.innerHTML = `<form class="space-y-4">
+    <h2 id="tituloZerarPainel" class="text-lg font-bold">Zerar lançamentos do painel?</h2>
+    <p id="avisoZerarPainel">Esta ação remove lançamentos e receitas futuras deste navegador. Contas, categorias, metas e backups separados permanecem.</p>
+    <label class="block font-semibold">Digite ZERAR para confirmar
+      <input name="confirmacao" autocomplete="off" spellcheck="false" class="block w-full border rounded-lg p-2 bg-transparent" required>
+    </label>
+    <div class="flex flex-wrap justify-end gap-2">
+      <button type="button" data-cancelar autofocus class="border rounded-lg px-3 py-2">Cancelar</button>
+      <button type="submit" disabled class="rounded-lg px-3 py-2 font-bold bg-red-700 text-white disabled:opacity-50">Zerar painel local</button>
+    </div>
+  </form>`;
+  const form = dialogo.querySelector("form");
+  const campo = form.elements.confirmacao;
+  const confirmar = form.querySelector('[type="submit"]');
+  campo.addEventListener("input", () => { confirmar.disabled = campo.value.trim() !== "ZERAR"; });
+  form.querySelector("[data-cancelar]").addEventListener("click", () => dialogo.close());
+  dialogo.addEventListener("close", () => dialogo.remove(), { once: true });
+  form.addEventListener("submit", evento => {
+    evento.preventDefault();
+    if (campo.value.trim() !== "ZERAR") return;
+    if (driveAccessToken) {
+      dialogo.close();
+      avisarMG("Desconecte o Google Drive antes de zerar o painel local.");
+      return;
+    }
+    const anterior = { gastos, ganhosFuturos, excluidos, configEm, snapshotUndo };
+    prepararDesfazer();
+    gastos = [];
+    ganhosFuturos = [];
+    excluidos = [];
+    dialogo.close();
+    if (!salvar()) {
+      ({ gastos, ganhosFuturos, excluidos, configEm, snapshotUndo } = anterior);
+      cacheSaldo.clear();
+      return;
+    }
+    renderTudo();
+    mostrarDesfazer("Painel zerado.");
+  });
+  document.body.appendChild(dialogo);
+  dialogo.showModal();
 });
 
 
@@ -6102,7 +6242,49 @@ function registrarFatura(id,mes){
  document.body.append(dlg);dlg.querySelector('[data-fechar]').onclick=()=>dlg.close();dlg.addEventListener('close',()=>dlg.remove());
  dlg.querySelector('form').onsubmit=e=>{e.preventDefault();const a=Object.fromEntries(new FormData(e.target)),v=Math.round(parseValorBR(a.valor)*100)/100,d=a.data;if(!(v>0&&v<=fatura(c,m).restante))return avisarMG('Valor inválido.');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d||d>dataHoje())return avisarMG('Data inválida.');if(!contasLista.some(x=>x.nome===a.origem&&x.tipo!=='cartao'))return avisarMG('Conta inválida.');prepararDesfazer();const registro={id:'fat-'+Date.now()+'-'+Math.random().toString(36).slice(2),desc:'Fatura '+c.nome,valor:v,tipo:'gasto',cat:'Fatura Cartão',conta:a.origem,data:d,fixo:false,quitaçãoCartao:true,cartaoId:c.id,faturaMes:m,pagamentos:{[d]:{pago:true,confirmadoEm:new Date().toISOString()}}};gastos.push(registro);if(salvar()){dlg.close();renderTudo();if(diaModalAtual)abrirModalDia(diaModalAtual);mostrarDesfazer('Pagamento registrado.');}else gastos=gastos.filter(x=>x!==registro);};dlg.showModal();
 }
-$('pagFiltro')?.addEventListener('change',renderPagamentos);$('pagBusca')?.addEventListener('input',renderPagamentos);$('pagLista')?.addEventListener('click',e=>{const b=e.target.closest('[data-pag-acao]');if(b)alternarPagamento(b.dataset.pagAcao,b.dataset.dia);});$('pagLote')?.addEventListener('click',async ()=>{const checks=[...document.querySelectorAll('[data-pag-check]:checked')];if(!checks.length||!await confirmarMG('Confirmar pagamentos selecionados?'))return;prepararDesfazer();for(const b of checks){const g=gastos.find(x=>String(x.id)===b.dataset.pagCheck);if(g&&!cartaoDe(g)){g.pagamentos||={};g.pagamentos[b.dataset.dia]={pago:true,confirmadoEm:new Date().toISOString()};}}if(salvar()){renderTudo();mostrarDesfazer('Pagamentos confirmados.');}});document.addEventListener('click',async e=>{const b=e.target.closest('[data-reverter-fat]');if(!b)return;const g=gastos.find(g=>g.quitaçãoCartao&&String(g.id)===b.dataset.reverterFat&&!g.estornadoEm);if(!g)return;const escolha=await formularioEstornoMG('Estornar pagamento',g.valor,false,'Reabre a dívida e devolve o valor à conta bancária.');if(!escolha)return;const v=escolha.valor;if(!(v>0&&v<=g.valor))return avisarMG('Valor inválido.');if(!await confirmarMG('Estornar '+brl(v)+' para '+g.conta+'?'))return;if(g.estornadoEm||v>g.valor)return;prepararDesfazer();const antes=g.valor;let registro;if(v===g.valor)g.estornadoEm=new Date().toISOString();else{registro={...g,id:'est-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random()),valor:v,estornadoEm:new Date().toISOString(),pagamentoOrigem:g.id};g.valor=Math.round((g.valor-v)*100)/100;gastos.push(registro);}if(salvar()){renderTudo();if(diaModalAtual&&$('modalDia').style.display==='flex')abrirModalDia(diaModalAtual);mostrarDesfazer('Pagamento estornado.');}else{g.valor=antes;delete g.estornadoEm;if(registro)gastos=gastos.filter(x=>x!==registro);}});
+$('pagFiltro')?.addEventListener('change',renderPagamentos);$('pagBusca')?.addEventListener('input',renderPagamentos);$('pagLista')?.addEventListener('click',e=>{const b=e.target.closest('[data-pag-acao]');if(b)alternarPagamento(b.dataset.pagAcao,b.dataset.dia);});$('pagLote')?.addEventListener('click',async ()=>{const checks=[...document.querySelectorAll('[data-pag-check]:checked')];if(!checks.length||!await confirmarMG('Confirmar pagamentos selecionados?'))return;prepararDesfazer();for(const b of checks){const g=gastos.find(x=>String(x.id)===b.dataset.pagCheck);if(g&&!cartaoDe(g)){g.pagamentos||={};g.pagamentos[b.dataset.dia]={pago:true,confirmadoEm:new Date().toISOString()};}}if(salvar()){renderTudo();mostrarDesfazer('Pagamentos confirmados.');}});
+document.addEventListener('click', async e => {
+  const botao = e.target.closest('[data-reverter-fat]');
+  if (!botao) return;
+  const pagamento = gastos.find(item => item.quitaçãoCartao &&
+    String(item.id) === botao.dataset.reverterFat && !item.estornadoEm);
+  if (!pagamento) return;
+
+  const escolha = await formularioEstornoMG('Estornar pagamento', pagamento.valor, false,
+    'Reabre a dívida e devolve o valor à conta bancária.');
+  if (!escolha) return;
+  const valor = escolha.valor;
+  if (!(valor > 0 && valor <= pagamento.valor)) return avisarMG('Valor inválido.');
+
+  let gravado = false;
+  await confirmarMG('Estornar ' + brl(valor) + ' para ' + pagamento.conta + '?', () => {
+    if (!gastos.includes(pagamento) || pagamento.estornadoEm || valor > pagamento.valor) return;
+    const antes = { valor: pagamento.valor, configEm, snapshotUndo };
+    prepararDesfazer();
+    const estornadoEm = new Date().toISOString();
+    let registro;
+    if (valor === pagamento.valor) pagamento.estornadoEm = estornadoEm;
+    else {
+      registro = { ...pagamento, id: 'est-' + (globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random()),
+        valor, estornadoEm, pagamentoOrigem: pagamento.id };
+      pagamento.valor = Math.round((pagamento.valor - valor) * 100) / 100;
+      gastos.push(registro);
+    }
+    gravado = salvar();
+    if (!gravado) {
+      pagamento.valor = antes.valor;
+      delete pagamento.estornadoEm;
+      if (registro) gastos = gastos.filter(item => item !== registro);
+      ({ configEm, snapshotUndo } = antes);
+      cacheSaldo.clear();
+    }
+  });
+  if (gravado) {
+    renderTudo();
+    if (diaModalAtual && $('modalDia').style.display === 'flex') abrirModalDia(diaModalAtual);
+    mostrarDesfazer('Pagamento estornado.');
+  }
+});
 // Estorno de compra: redução da obrigação sem reverter o pagamento. Crédito excedente fica explícito na fatura.
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-estorno-compra]');if(!b)return;const g=gastos.find(x=>String(x.id)===b.dataset.estornoCompra);if(!g||!cartaoDe(g)||g.quitaçãoCartao)return;const d=b.dataset.ocorrencia;const alvos=()=>{const grupo=g.grupoCompra&&!g.fixo?gastos.filter(x=>x.grupoCompra===g.grupoCompra&&cartaoDe(x)===cartaoDe(g)&&!x.fixo):[g];return grupo.map(x=>{const dia=x===g&&g.fixo?d:x.data;const it=itensDoMes(dia.slice(0,7)).find(y=>y.id===x.id);return {g:x,dia,cent:Math.round((it?.valor||0)*100)};}).filter(x=>x.cent>0);};const todos=alvos(),individual=todos.find(x=>x.g===g);if(!individual&&!todos.length)return;const soma=todos.reduce((a,x)=>a+x.cent,0);const escolha=await formularioEstornoMG('Estornar compra', (individual?.cent||0)/100,todos.length>1,'Reduz a compra ou gera crédito na fatura. Não devolve dinheiro à conta bancária.',soma/100);if(!escolha)return;const cent=Math.round(escolha.valor*100);const atuais=alvos().filter(x=>escolha.grupo||x.g===g);if(cent<=0||cent>atuais.reduce((a,x)=>a+x.cent,0))return avisarMG('Valor indisponível para estorno.');if(!await confirmarMG('Registrar estorno de compra de '+brl(cent/100)+'?'))return;const finais=alvos().filter(x=>escolha.grupo||x.g===g);if(cent>finais.reduce((a,x)=>a+x.cent,0))return avisarMG('Valores alterados. Tente novamente.');prepararDesfazer();let restante=cent;const backups=finais.map(x=>[x.g,x.g.estornosCompra?.slice()]);for(const x of finais.sort((a,b)=>a.dia.localeCompare(b.dia))){const v=Math.min(restante,x.cent);if(!v)continue;x.g.estornosCompra||=[];x.g.estornosCompra.push({valor:v/100,data:new Date().toISOString(),ocorrencia:x.dia,motivo:escolha.motivo});restante-=v;}if(salvar()){renderTudo();if(diaModalAtual&&$('modalDia').style.display==='flex')abrirModalDia(diaModalAtual);mostrarDesfazer('Estorno de compra registrado.');}else for(const [x,old] of backups){if(old)x.estornosCompra=old;else delete x.estornosCompra;}});
 
@@ -6145,7 +6327,7 @@ function abrirCadastroCartaoMG(existing){
  d.innerHTML=`<form class="space-y-3"><h2 class="font-bold text-xl">${existing?'Importar fatura':'Novo cartão'}</h2><div ${existing?'hidden':''}><label>Nome <input name="nome" required value="${esc(existing?.nome||'')}" class="border rounded p-2 w-full"></label><div class="mg-grid"><label>Limite (R$) <input name="limite" type="number" min="0" step="0.01" required value="${existing?.limite||0}"></label><label> Fechamento <input name="fechamento" type="number" min="1" max="31" required value="${existing?.fechamento||10}"></label><label> Vencimento <input name="vencimento" type="number" min="1" max="31" required value="${existing?.vencimento||17}"></label></div><label>Modelo de cores<select name="modelo"><option value="">Escolher modelo</option>${Object.keys(modelosCartaoMG).map(n=>`<option>${esc(n)}</option>`).join('')}</select></label><div class="mg-grid"><label>Cor inicial<input name="cor" type="color" value="#6528a0"></label><label>Cor final<input name="cor2" type="color" value="#18181b"></label><label>Ângulo (graus)<input name="angulo" type="number" min="0" max="360" value="135"></label></div><div><button type="button" data-inverter>Inverter</button></div>${camposBancoMG(existing||{})}<div data-previa class="rounded-xl p-5 text-white"></div></div><label>Mês da fatura <input name="mes" type="month" required value="${$('mes').value||mesAtual()}"></label><label class="block">Fatura opcional (PDF, OFX, CSV, XLSX)<input name="arquivo" type="file" accept=".pdf,.ofx,.csv,.xlsx" class="block"></label><p class="text-xs">Revise os valores e datas. Marque somente compras; pagamentos, créditos e estornos não são importados como compras. Para parcelas, informe a parcela atual e o total; serão incluídas a atual e as futuras.</p><div data-erro role="alert"></div><div data-linhas></div><div class="mg-actions"><button type="button" data-cancelar>Cancelar</button><button type="submit">Confirmar</button></div></form>`;
  document.body.append(d);const f=d.querySelector('form'),e=f.elements,err=d.querySelector('[data-erro]'),list=d.querySelector('[data-linhas]'),submit=f.querySelector('[type=submit]');let rows=[],seq=0,failed=false;
  const preview=()=>{const p=d.querySelector('[data-previa]');previaBancoMG(p,Object.fromEntries(new FormData(f)));};f.addEventListener('input',preview);e.modelo.onchange=()=>{const a=modelosCartaoMG[e.modelo.value];if(a){e.cor.value=a[0];e.cor2.value=a[1];preview();}};d.querySelector('[data-inverter]').onclick=()=>{[e.cor.value,e.cor2.value]=[e.cor2.value,e.cor.value];preview();};preview();
- e.arquivo.onchange=async()=>{const token=++seq;rows=[];list.innerHTML='';err.textContent='';failed=false;const file=e.arquivo.files[0];if(!file){submit.disabled=false;return;}submit.disabled=true;try{const buf=await file.arrayBuffer(),n=file.name.toLowerCase(),year=Number(e.mes.value.slice(0,4));let a;if(n.endsWith('.xlsx'))a=await parseXLSXBuffer(buf,year);else if(n.endsWith('.ofx'))a=parseOFXTexto(decodificarTexto(buf));else if(n.endsWith('.pdf')){const p=await lerPDFExtrato(buf);a=p.linhas?extrairItensDePDFPosicional(p.linhas,year):[];if(!a.length)a=extrairItensDeTextoExtrato(p.texto,year);}else if(n.endsWith('.csv'))a=parseCSVTexto(decodificarTexto(buf),year);else throw Error('Formato inválido');if(token!==seq||!d.open)return;if(!a.length)throw Error('Nenhuma linha reconhecida');rows=a;list.innerHTML=a.map((r,i)=>{const m=String(r.desc).match(/\b(\d{1,2})\s*\/\s*(\d{1,2})\b/);return `<div data-row="${i}" class="border rounded p-2"><label><input type="checkbox" data-use ${r.tipo==='gasto'&&!/pagamento|estorno|crédito|saldo/i.test(r.desc)?'checked':''}> Importar compra</label> <input data-date type="date" value="${esc(r.data)}"> <input data-desc value="${esc(r.desc)}" class="border rounded"> <input data-value type="number" min="0.01" step="0.01" value="${Number(r.valor)}"> <label>Parcela <input data-part type="number" min="1" max="120" value="${m?Number(m[1]):1}"></label><label> de <input data-total type="number" min="1" max="120" value="${m?Number(m[2]):1}"></label></div>`;}).join('');}catch(x){if(token===seq){failed=true;err.textContent=x.message;}}finally{if(token===seq)submit.disabled=failed;}};
+ e.arquivo.onchange=async()=>{const token=++seq;rows=[];list.innerHTML='';err.textContent='';failed=false;const file=e.arquivo.files[0];if(!file){submit.disabled=false;return;}submit.disabled=true;try{const buf=await file.arrayBuffer(),n=file.name.toLowerCase(),year=Number(e.mes.value.slice(0,4));let a;if(n.endsWith('.xlsx'))a=await parseXLSXBuffer(buf,year);else if(n.endsWith('.ofx'))a=parseOFXTexto(decodificarTexto(buf));else if(n.endsWith('.pdf')){a=extrairMovimentosExtratoPDF(await lerPDFExtrato(buf),year);}else if(n.endsWith('.csv'))a=parseCSVTexto(decodificarTexto(buf),year);else throw Error('Formato inválido');if(token!==seq||!d.open)return;if(!a.length)throw Error('Nenhuma linha reconhecida');rows=a;list.innerHTML=a.map((r,i)=>{const m=String(r.desc).match(/\b(\d{1,2})\s*\/\s*(\d{1,2})\b/);return `<div data-row="${i}" class="border rounded p-2"><label><input type="checkbox" data-use ${r.tipo==='gasto'&&!/pagamento|estorno|crédito|saldo/i.test(r.desc)?'checked':''}> Importar compra</label> <input data-date type="date" value="${esc(r.data)}"> <input data-desc value="${esc(r.desc)}" class="border rounded"> <input data-value type="number" min="0.01" step="0.01" value="${Number(r.valor)}"> <label>Parcela <input data-part type="number" min="1" max="120" value="${m?Number(m[1]):1}"></label><label> de <input data-total type="number" min="1" max="120" value="${m?Number(m[2]):1}"></label></div>`;}).join('');}catch(x){if(token===seq){failed=true;err.textContent=x.message;}}finally{if(token===seq)submit.disabled=failed;}};
  d.querySelector('[data-cancelar]').onclick=()=>d.close();d.addEventListener('close',()=>{seq++;d.remove();});
  f.onsubmit=ev=>{ev.preventDefault();err.textContent='';if(failed||submit.disabled)return;const nome=e.nome.value.trim(),m=e.mes.value;const c=existing||{id:'acc-'+crypto.randomUUID(),nome,tipo:'cartao',saldoInicial:0,limite:Number(e.limite.value),fechamento:Number(e.fechamento.value),vencimento:Number(e.vencimento.value),cor:e.cor.value,cor2:e.cor2.value,angulo:Number(e.angulo.value),...estiloBancoMG(Object.fromEntries(new FormData(f)))};if(!nome||(!existing&&contasLista.some(x=>!x.cancelado&&x.nome.toLowerCase()===nome.toLowerCase()))){err.textContent='Nome inválido ou já cadastrado';return;}if(existing&&(existing.cancelado||existing.arquivado)){err.textContent='Cartão indisponível';return;}const novos=[],key=g=>[g.cartaoId,g.faturaMesCompra||mesFatura(g,c),g.compraEm||g.data,String(g.desc).replace(/ \(\d+\/\d+\)$/,'').trim().toLowerCase(),Math.round(g.valor*100)].join('|');const seen=new Set(gastos.filter(g=>cartaoDe(g)===c&&!g.quitaçãoCartao).map(key));let dup=0;for(const row of list.querySelectorAll('[data-row]')){if(!row.querySelector('[data-use]').checked)continue;const val=s=>row.querySelector(s).value,dt=val('[data-date]'),desc=val('[data-desc]').trim().replace(/\s*\(?\d{1,2}\s*\/\s*\d{1,2}\)?\s*$/,''),v=Number(val('[data-value]')),p=Number(val('[data-part]')),t=Number(val('[data-total]'));if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)||!desc||!Number.isFinite(v)||v<=0||!Number.isInteger(p)||!Number.isInteger(t)||p<1||t<p||t>120){err.textContent='Revise os campos das compras';return;}const grupo=crypto.randomUUID();for(let j=p;j<=t;j++){const fm=deslocarMes(m,j-p),data=diaCiclo(fm,Number(dt.slice(8)));const g={id:'imp-'+crypto.randomUUID(),desc:desc+(t>1?` (${j}/${t})`:''),valor:Math.round(v*100)/100,tipo:'gasto',cat:'Outros',conta:c.nome,cartaoId:c.id,nomeCartaoHistorico:c.nome,data,compraEm:dt,grupoCompra:grupo,parcelaTotal:t,parcelaAtual:j,faturaMesCompra:fm,cicloNovo:true,statusNovo:true,fixo:false};const k=key(g);if(seen.has(k)){dup++;continue;}seen.add(k);novos.push(g);}}if(existing&&!novos.length){err.textContent='Nenhuma compra nova; duplicidades: '+dup;return;}if((existing?compromissoCartao(c):0)+novos.reduce((s,g)=>s+g.valor,0)>c.limite){err.textContent='Compras excedem o limite informado';return;}if(novos.length&&!criarBackupPreventivo("Antes da importação")){err.textContent="Importação bloqueada: falha no backup preventivo.";return;}prepararDesfazer();const oldG=gastos.slice(),oldC=contasLista.slice();if(!existing)contasLista.push(c);gastos.push(...novos);if(!salvar()){gastos=oldG;contasLista=oldC;cacheSaldo.clear();err.textContent='Falha ao salvar';return;}d.close();popularSelectsContas();renderTudo();mostrarDesfazer('Cartão salvo. Compras: '+novos.length+'; duplicidades: '+dup);};d.showModal();
 }
@@ -6156,7 +6338,7 @@ function abrirContaMG(existing){
  if($('cadastroContaMG'))return;const d=document.createElement('dialog');d.id='cadastroContaMG';const now=new Date(),local=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,16);const modelos={...modelosCartaoMG,Caixa:['#0077C8','#003B71'],Bradesco:['#CC092F','#78001C']};
  d.innerHTML=`<form><h2 class="text-xl font-bold">${existing?'Importar extrato':'Nova conta'}</h2><div ${existing?'hidden':''}><label>Nome<input name="nome" required maxlength="32" value="${esc(existing?.nome||'')}"></label><div class="mg-grid"><label>Tipo<select name="subtipo">${['Conta corrente','Conta digital','Poupança','Investimento','Dinheiro'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Saldo atual (R$)<input name="saldo" type="number" step="0.01" required value="${existing?.saldoInicial||0}"></label></div><label>Referência do saldo<input name="referencia" type="datetime-local" required value="${esc(existing?.referenciaSaldo||local)}"></label><label>Modelo<select name="modelo"><option value="">Personalizado</option>${Object.keys(modelos).map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><div class="mg-grid"><label>Cor inicial<input name="cor" type="color" value="#004b87"></label><label>Cor final<input name="cor2" type="color" value="#071c35"></label><label>Ângulo<input name="angulo" type="number" min="0" max="360" value="135"></label></div><button type="button" data-inverter>Inverter cores</button><div data-previa></div></div><label>Extrato opcional (PDF, OFX, CSV, XLSX)<input name="arquivo" type="file" accept=".pdf,.ofx,.csv,.xlsx"></label><p class="text-sm">Movimentos anteriores à referência são históricos. Na mesma data, escolha se já estão incluídos no saldo. Revise transferências e pagamentos de cartão para evitar duplicidade.</p><div data-erro role="alert"></div><div data-linhas></div><div class="mg-actions"><button type="button" data-cancelar>Cancelar</button><button type="submit">Confirmar</button></div></form>`;
  document.body.append(d);const f=d.querySelector('form'),e=f.elements,err=d.querySelector('[data-erro]'),list=d.querySelector('[data-linhas]'),submit=f.querySelector('[type=submit]');let seq=0;const preview=()=>{const p=d.querySelector('[data-previa]');p.style.background=gradienteCartaoMG({cor:e.cor.value,cor2:e.cor2.value,angulo:e.angulo.value});p.textContent=(e.nome.value||'Nova conta')+' · '+brl(Number(e.saldo.value)||0);};f.addEventListener('input',preview);e.modelo.onchange=()=>{if(modelos[e.modelo.value]){[e.cor.value,e.cor2.value]=modelos[e.modelo.value];preview();}};d.querySelector('[data-inverter]').onclick=()=>{[e.cor.value,e.cor2.value]=[e.cor2.value,e.cor.value];preview();};preview();d.querySelector('[data-cancelar]').onclick=()=>d.close();d.onclose=()=>{seq++;d.remove();};
- e.arquivo.onchange=async()=>{const token=++seq;list.innerHTML='';err.textContent='';submit.disabled=true;const file=e.arquivo.files[0];if(!file){submit.disabled=false;return;}try{const buf=await file.arrayBuffer(),n=file.name.toLowerCase(),year=Number(e.referencia.value.slice(0,4));let a;if(n.endsWith('.ofx'))a=parseOFXTexto(decodificarTexto(buf));else if(n.endsWith('.csv'))a=parseCSVTexto(decodificarTexto(buf),year);else if(n.endsWith('.xlsx'))a=await parseXLSXBuffer(buf,year);else if(n.endsWith('.pdf')){const p=await lerPDFExtrato(buf);a=p.linhas?extrairItensDePDFPosicional(p.linhas,year):[];if(!a.length)a=extrairItensDeTextoExtrato(p.texto,year);}else throw Error('Formato inválido');if(token!==seq)return;if(!a.length)throw Error('Nenhuma movimentação reconhecida');list.innerHTML=a.map(r=>`<div data-row class="border rounded-lg p-3"><label><input type="checkbox" data-use ${/transfer|pagamento.*fatura|pagamento.*cart[aã]o/i.test(r.desc)?'':'checked'}> Importar</label><div class="mg-grid"><label>Data<input data-date type="date" value="${esc(r.data)}"></label><label>Valor<input data-value type="number" step="0.01" min="0.01" value="${Number(r.valor)}"></label><label>Tipo<select data-tipo><option value="ganho" ${r.tipo==='ganho'?'selected':''}>Receita</option><option value="gasto" ${r.tipo==='gasto'?'selected':''}>Despesa</option></select></label></div><label>Descrição<input data-desc value="${esc(r.desc)}"></label><label>Se na data de referência<select data-impacto><option value="">Escolha</option><option value="historico">Já incluído no saldo</option><option value="novo">Posterior ao saldo</option></select></label></div>`).join('');submit.disabled=false;}catch(x){if(token===seq)err.textContent=x.message;}};
+ e.arquivo.onchange=async()=>{const token=++seq;list.innerHTML='';err.textContent='';submit.disabled=true;const file=e.arquivo.files[0];if(!file){submit.disabled=false;return;}try{const buf=await file.arrayBuffer(),n=file.name.toLowerCase(),year=Number(e.referencia.value.slice(0,4));let a;if(n.endsWith('.ofx'))a=parseOFXTexto(decodificarTexto(buf));else if(n.endsWith('.csv'))a=parseCSVTexto(decodificarTexto(buf),year);else if(n.endsWith('.xlsx'))a=await parseXLSXBuffer(buf,year);else if(n.endsWith('.pdf')){a=extrairMovimentosExtratoPDF(await lerPDFExtrato(buf),year);}else throw Error('Formato inválido');if(token!==seq)return;if(!a.length)throw Error('Nenhuma movimentação reconhecida');list.innerHTML=a.map(r=>`<div data-row class="border rounded-lg p-3"><label><input type="checkbox" data-use ${selecionarMovimentoExtrato(r,n.endsWith('.pdf'))?'checked':''}> Importar</label><div class="mg-grid"><label>Data<input data-date type="date" value="${esc(r.data)}"></label><label>Valor<input data-value type="number" step="0.01" min="0.01" value="${Number(r.valor)}"></label><label>Tipo<select data-tipo><option value="ganho" ${r.tipo==='ganho'?'selected':''}>Receita</option><option value="gasto" ${r.tipo==='gasto'?'selected':''}>Despesa</option></select></label></div><label>Descrição<input data-desc value="${esc(r.desc)}"></label><label>Se na data de referência<select data-impacto><option value="">Escolha</option><option value="historico">Já incluído no saldo</option><option value="novo">Posterior ao saldo</option></select></label></div>`).join('');submit.disabled=false;}catch(x){if(token===seq)err.textContent=x.message;}};
  f.onsubmit=ev=>{ev.preventDefault();if(submit.disabled)return;err.textContent='';const nome=e.nome.value.trim(),ref=existing?.referenciaSaldo||(!existing?e.referencia.value:null);if(!nome||(!existing&&contasLista.some(c=>c.nome.toLowerCase()===nome.toLowerCase()&&!c.cancelado))){err.textContent='Nome inválido ou duplicado';return;}const c=existing||{id:'acc-'+crypto.randomUUID(),nome,tipo:'conta',subtipo:e.subtipo.value,saldoInicial:Number(e.saldo.value),referenciaSaldo:ref,cor:e.cor.value,cor2:e.cor2.value,angulo:Number(e.angulo.value)};const key=g=>[g.data,g.tipo,Math.round(Number(g.valor)*100),String(g.desc).trim().toLowerCase()].join('|');const seen=new Set(gastos.filter(g=>g.contaId===c.id||g.conta===c.nome).map(key));const novos=[];let dup=0;for(const r of list.querySelectorAll('[data-row]')){if(!r.querySelector('[data-use]').checked)continue;const v=k=>r.querySelector(k).value,data=v('[data-date]'),desc=v('[data-desc]').trim(),valor=Number(v('[data-value]')),tipo=v('[data-tipo]'),impacto=v('[data-impacto]');if(!data||!desc||!Number.isFinite(valor)||valor<=0){err.textContent='Revise os dados';return;}if(ref&&data===ref.slice(0,10)&&!impacto){err.textContent='Informe se o movimento da data de referência já está no saldo';return;}const g={id:'imp-'+crypto.randomUUID(),conta:c.nome,contaId:c.id,data,desc,valor,tipo,cat:'Outros',fixo:false,impactaReferencia:!ref||data>ref.slice(0,10)||data===ref.slice(0,10)&&impacto==='novo',pagamentos:{[data]:{pago:true,confirmadoEm:new Date().toISOString()}}};if(seen.has(key(g))){dup++;continue;}seen.add(key(g));novos.push(g);}if(existing&&!novos.length){err.textContent='Nenhum movimento novo; duplicidades: '+dup;return;}if(novos.length&&!criarBackupPreventivo("Antes da importação")){err.textContent="Importação bloqueada: falha no backup preventivo.";return;}prepararDesfazer();const oldG=gastos.slice(),oldC=contasLista.slice();if(!existing)contasLista.push(c);gastos.push(...novos);if(!salvar()){gastos=oldG;contasLista=oldC;cacheSaldo.clear();err.textContent='Falha ao salvar';return;}d.close();popularSelectsContas();renderTudo();mostrarDesfazer('Conta salva. Movimentos: '+novos.length+'; duplicidades: '+dup);};d.showModal();}
 $('novaContaIntegrada').onclick=()=>abrirContaMG();document.addEventListener('click',ev=>{const b=ev.target.closest('[data-extrato-mg]');if(b){const c=contasLista.find(x=>x.id===b.dataset.extratoMg);if(c)abrirContaMG(c);}});
 
